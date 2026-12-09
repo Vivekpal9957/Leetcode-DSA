@@ -22,7 +22,7 @@ public:
             if(mp[nums[i]] == min ){
                 ls.push_back(nums[i]);
             }
-           
+        //    if(nums[i] == 2) break;
            
          }
           sort(ls.begin(), ls.end());
