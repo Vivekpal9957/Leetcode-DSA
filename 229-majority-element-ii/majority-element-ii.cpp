@@ -25,12 +25,12 @@ public:
         //    if(nums[i] == 2) break;
            
          }
-          sort(ls.begin(), ls.end());
+        //   sort(ls.begin(), ls.end());
       
 
 
 
-             return ls;
+        return ls;
       
        
     
