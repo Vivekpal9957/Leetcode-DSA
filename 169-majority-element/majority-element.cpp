@@ -2,20 +2,34 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
         int n = nums.size();
-        // int ans = (int) (n/2);
-        map<int , int>mp;
-        for(int i=0; i<n; i++){
-            mp[nums[i]]++;
-        }
+        int cnt = 0;
+        int  el = 0;
 
-        for(auto it: mp){
-          if ( it.second > n/2){
-            return it.first;
-          }
+
+        for(int i = 0; i<n; i++){
+            if(cnt == 0){
+                cnt = 1;
+                el = nums[i];
+            }else if(nums[i] == el){
+                cnt++;
+            }else{
+                cnt--;
+            }
+
+
+        }
+        int cnt1 =0;
+        for(int i=0; i<n; i++){
+            if(nums[i] == el){
+                cnt1++;
+            }
+
+            if(cnt1 > n/2){
+                return nums[i];
+            }
         }
         
-
-      return 0;
+       return -1;
 
         
     }
