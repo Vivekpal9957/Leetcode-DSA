@@ -2,23 +2,25 @@ class Solution {
 public:
     int secondHighest(string s) {
         int n = s.length();
-        int largest = -1;
-        int seclargest = -1;
+        int larg = -1;
+        int seclarg = -1;
         for(int i=0; i<n; i++){
             if(isdigit(s[i])){
                 int digit = s[i] - '0';
-                if(digit > largest){
-                    seclargest = largest;
-                    largest = digit;
-
-                }    else if( digit < largest && digit > seclargest ){
-                        seclargest = digit;
-                    }
-                
+            
+            if(digit > larg){
+                seclarg =  larg;
+                larg = digit;
+            }
+            else if(digit < larg && digit > seclarg){
+                seclarg = digit;
+            }
             }
         }
+       
+           return seclarg;  
         
-    return seclargest;
+   
         
     }
 };
